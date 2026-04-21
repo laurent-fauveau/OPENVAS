@@ -1,0 +1,38 @@
+D'abord verifier Docker Compose :
+# S'assurer que le dossier existe
+mkdir -p ~/.docker/cli-plugins/
+
+# Télécharger le binaire avec wget (puisque curl manque)Avril 2026
+wget https://github.com/docker/compose/releases/download/v2.26.1/docker-compose-linux-x86_64 -O ~/.docker/cli-plugins/docker-compose
+
+# Rendre le fichier exécutable
+chmod +x ~/.docker/cli-plugins/docker-compose
+
+2. Vérification
+
+Une fois ces trois étapes faites, tapez ceci pour être sûr que Docker "voit" enfin son nouveau jouet :
+Bash
+
+docker compose version
+
+Install via fichier.Yaml pour Install OPENVAS via Docker
+1. Le lien direct vers le fichier
+
+Voici l'URL brute pour télécharger le fichier de configuration officiel :
+👉 Lien direct vers compose.yaml 
+				https://greenbone.github.io/docs/latest/_static/compose.yaml
+2. Procédure d'installation rapide (via le terminal)
+
+Si vous êtes sur votre machine Debian, vous pouvez l'installer proprement en 3 commandes :
+Bash
+
+# 1. Créer le dossier de l'application
+mkdir -p ~/greenbone-community && cd ~/greenbone-community
+
+# 2. Télécharger le fichier officiel (le fichier sera exporte dans le git sous le nom de docker-compose.yaml pour l installation de Openvas ).
+wget https://greenbone.github.io/docs/latest/_static/compose.yaml -O docker-compose.yaml
+
+# 3. Lancer les conteneurs (en arrière-plan)
+docker compose up -d
+pour copier le fichier YAML de la vm vers la machine local:
+scp root@172.16.197.142:/root/greenbone-community/docker-compose.yaml /home
